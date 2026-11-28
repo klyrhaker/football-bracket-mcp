@@ -1,12 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@400..700&display=swap");
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "@alpic-ai/ui/theme";
+@import url('https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@400..700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@alpic-ai/ui/theme';
 
 @source "../node_modules/@alpic-ai/ui/src";
 
 @theme {
-  --font-mozilla: "Mozilla Text", serif;
+  --font-mozilla: 'Mozilla Text', serif;
   --animate-float: float 3s ease-in-out infinite;
   --animate-twirl: twirl 20s ease-in-out infinite;
   --animate-aurora: aurora 20s ease-in-out infinite;

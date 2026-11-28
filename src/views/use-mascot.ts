@@ -1,32 +1,32 @@
-import { useEffect } from "react";
-import { useViewState } from "skybridge/web";
-import beret from "./images/mascot/beret.png";
-import chapka from "./images/mascot/chapka.png";
-import cowboyHat from "./images/mascot/cowboy-hat.png";
-import fez from "./images/mascot/fez.png";
-import jesterHat from "./images/mascot/jester-hat.png";
-import mitre from "./images/mascot/mitre.png";
-import nonLa from "./images/mascot/non-la.png";
-import original from "./images/mascot/original.png";
-import propellerBeanie from "./images/mascot/propeller-beanie.png";
-import skiMask from "./images/mascot/ski-mask.png";
-import sombrero from "./images/mascot/sombrero.png";
-import topHat from "./images/mascot/top-hat.png";
-import vikingHelmet from "./images/mascot/viking-helmet.png";
+import { useEffect } from 'react';
+import { useViewState } from 'skybridge/web';
+import beret from './images/mascot/beret.png';
+import chapka from './images/mascot/chapka.png';
+import cowboyHat from './images/mascot/cowboy-hat.png';
+import fez from './images/mascot/fez.png';
+import jesterHat from './images/mascot/jester-hat.png';
+import mitre from './images/mascot/mitre.png';
+import nonLa from './images/mascot/non-la.png';
+import original from './images/mascot/original.png';
+import propellerBeanie from './images/mascot/propeller-beanie.png';
+import skiMask from './images/mascot/ski-mask.png';
+import sombrero from './images/mascot/sombrero.png';
+import topHat from './images/mascot/top-hat.png';
+import vikingHelmet from './images/mascot/viking-helmet.png';
 
 const Hats = {
   beret,
   chapka,
-  "cowboy hat": cowboyHat,
+  'cowboy hat': cowboyHat,
   fez,
-  "jester hat": jesterHat,
+  'jester hat': jesterHat,
   mitre,
-  "nón lá": nonLa,
-  "propeller beanie": propellerBeanie,
-  "ski mask": skiMask,
+  'nón lá': nonLa,
+  'propeller beanie': propellerBeanie,
+  'ski mask': skiMask,
   sombrero,
-  "top hat": topHat,
-  "viking helmet": vikingHelmet,
+  'top hat': topHat,
+  'viking helmet': vikingHelmet,
 } as const;
 
 type HatLabel = keyof typeof Hats;

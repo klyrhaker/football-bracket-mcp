@@ -1,8 +1,4 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@alpic-ai/ui/components/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from '@alpic-ai/ui/components/tooltip';
 
 export default function Progress({
   steps,
@@ -22,7 +18,7 @@ export default function Progress({
               type="button"
               onClick={() => onSelect(i)}
               className={`relative h-1 flex-1 rounded-full transition-opacity before:absolute before:-inset-y-5 before:inset-x-0 before:content-[''] [@media(hover:hover)]:hover:opacity-70 ${
-                i <= current ? "bg-primary" : "bg-muted"
+                i <= current ? 'bg-primary' : 'bg-muted'
               }`}
               aria-label={label}
             />
