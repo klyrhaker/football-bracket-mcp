@@ -41,6 +41,7 @@ yarn dev
 ```
 
 This command starts:
+
 - Your MCP server at `http://localhost:3000/mcp`.
 - Skybridge DevTools UI at `http://localhost:3000`.
 
@@ -82,7 +83,6 @@ You can test your app locally by using our DevTools UI on `http://localhost:3000
 To connect your app with web clients like ChatGPT or Claude, expose your server on the internet by adding the `--tunnel` flag.
 By enabling the tunnel, you'll also be able to access a playground to chat with your app and a real LLM. Learn more by reading the [test guide](https://docs.skybridge.tech/quickstart/test-your-app).
 
-
 ## Deploy to Production
 
 Skybridge is infrastructure vendor agnostic, and your app can be deployed on any cloud platform supporting MCP.
@@ -90,6 +90,7 @@ Skybridge is infrastructure vendor agnostic, and your app can be deployed on any
 The simplest way to deploy your app is by running the `deploy` command, which will push your MCP server to the [Alpic](https://alpic.ai/) cloud for free.
 
 ## Resources
+
 - [Skybridge Documentation](https://docs.skybridge.tech/)
 - [ChatGPT Plugins Documentation](https://developers.openai.com/plugins)
 - [MCP Apps Documentation](https://github.com/modelcontextprotocol/ext-apps/tree/main)

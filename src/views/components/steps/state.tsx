@@ -1,8 +1,8 @@
-import { Button } from "@alpic-ai/ui/components/button";
-import { HatGlasses } from "lucide-react";
-import Doc from "@/views/components/doc.js";
-import DocLink from "@/views/components/doc-link.js";
-import { useMascot } from "@/views/use-mascot.js";
+import { Button } from '@alpic-ai/ui/components/button';
+import { HatGlasses } from 'lucide-react';
+import Doc from '@/views/components/doc.js';
+import DocLink from '@/views/components/doc-link.js';
+import { useMascot } from '@/views/use-mascot.js';
 
 export default function State() {
   const { hat, changeHat } = useMascot();
@@ -19,8 +19,8 @@ export default function State() {
             Change my hat
           </Button>
         </div>
-        <p className={`mt-2 ${hat ? "" : "invisible"}`} aria-hidden={!hat}>
-          Now, the LLM also knows I'm wearing a glorious{" "}
+        <p className={`mt-2 ${hat ? '' : 'invisible'}`} aria-hidden={!hat}>
+          Now, the LLM also knows I'm wearing a glorious{' '}
           <span
             // data-llm: describe what the user views to the model so they can collaborate
             data-llm={`Mascot is wearing ${hat}`}
@@ -32,15 +32,13 @@ export default function State() {
         </p>
       </div>
       <Doc>
-        Use{" "}
+        Use{' '}
         <DocLink href="https://docs.skybridge.tech/api-reference/use-view-state">
           useViewState
-        </DocLink>{" "}
-        to update the context and{" "}
-        <DocLink href="https://docs.skybridge.tech/api-reference/data-llm">
-          data-llm
-        </DocLink>{" "}
-        to describe the UI.
+        </DocLink>{' '}
+        to update the context and{' '}
+        <DocLink href="https://docs.skybridge.tech/api-reference/data-llm">data-llm</DocLink> to
+        describe the UI.
       </Doc>
     </>
   );

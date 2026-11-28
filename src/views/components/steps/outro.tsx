@@ -1,25 +1,19 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardTitle,
-} from "@alpic-ai/ui/components/card";
-import { BookOpen, CircleStar } from "lucide-react";
-import { useOpenExternal } from "skybridge/web";
+import { Card, CardContent, CardDescription, CardTitle } from '@alpic-ai/ui/components/card';
+import { BookOpen, CircleStar } from 'lucide-react';
+import { useOpenExternal } from 'skybridge/web';
 
 const LINKS = [
   {
     icon: CircleStar,
-    title: "See the examples",
-    description:
-      "Templates for OAuth, e-commerce, dashboards, games, and many more.",
-    href: "https://docs.skybridge.tech/showcase#examples",
+    title: 'See the examples',
+    description: 'Templates for OAuth, e-commerce, dashboards, games, and many more.',
+    href: 'https://docs.skybridge.tech/showcase#examples',
   },
   {
     icon: BookOpen,
-    title: "Read the docs",
-    description: "Learn more about Skybridge concepts, API, and tooling.",
-    href: "https://docs.skybridge.tech",
+    title: 'Read the docs',
+    description: 'Learn more about Skybridge concepts, API, and tooling.',
+    href: 'https://docs.skybridge.tech',
   },
 ];
 
@@ -30,18 +24,13 @@ export default function Outro() {
   return (
     <>
       <div className="flex flex-1 flex-col justify-center gap-3">
-        <h1 className="type-display-xs font-mozilla font-semibold text-primary">
-          That's a wrap!
-        </h1>
+        <h1 className="type-display-xs font-mozilla font-semibold text-primary">That's a wrap!</h1>
         <p>
-          You've just mastered how{" "}
-          <strong>
-            the data flows between the tools, the view, and the model
-          </strong>
-          . You can start{" "}
+          You've just mastered how{' '}
+          <strong>the data flows between the tools, the view, and the model</strong>. You can start{' '}
           <span className="bg-gradient-to-r from-primary via-cyan-500 to-primary bg-[length:200%_100%] bg-clip-text text-transparent font-semibold animate-gradient-flow">
             vibing
-          </span>{" "}
+          </span>{' '}
           now from this very template or:
         </p>
       </div>
