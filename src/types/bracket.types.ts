@@ -53,3 +53,7 @@ export type Bracket = {
   rounds: BracketRound[];
   winner: Team | null;
 };
+export type BracketConnection = {
+  fromTieId: string;
+  toTieId: string;
+};
