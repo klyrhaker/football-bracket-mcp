@@ -2,10 +2,24 @@ import type {
   FootballApiTeam,
   FootballApiGoals,
   FootballApiMatch,
+  FootballApiScore,
 } from '../types/footballApi.types.js';
 
 import type { Team, Score, Match, MatchStatus } from '../types/bracket.types.js';
+export function mapMatchScore(score: FootballApiScore): Score {
+  if (score.penalties) {
+    const { fullTime, penalties } = score;
 
+    return {
+      home:
+        fullTime.home !== null && penalties.home !== null ? fullTime.home - penalties.home : null,
+      away:
+        fullTime.away !== null && penalties.away !== null ? fullTime.away - penalties.away : null,
+    };
+  }
+
+  return mapScore(score.fullTime);
+}
 export function mapTeam(team: FootballApiTeam | null): Team | null {
   if (!team || team.id == null) {
     return null;
@@ -65,7 +79,6 @@ export function mapWinnerId(match: FootballApiMatch): number | null {
       return null;
   }
 }
-
 export function mapMatch(match: FootballApiMatch): Match {
   return {
     id: match.id,
@@ -73,8 +86,8 @@ export function mapMatch(match: FootballApiMatch): Match {
     status: mapMatchStatus(match.status),
     homeTeam: mapTeam(match.homeTeam),
     awayTeam: mapTeam(match.awayTeam),
-    score: mapScore(match.score.fullTime),
-    penalties: null,
+    score: mapMatchScore(match.score),
+    penalties: match.score.penalties ? mapScore(match.score.penalties) : null,
     winnerId: mapWinnerId(match),
   };
 }
