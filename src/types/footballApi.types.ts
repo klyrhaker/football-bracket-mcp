@@ -16,6 +16,9 @@ export type FootballApiScore = {
   duration: string;
   fullTime: FootballApiGoals;
   halfTime: FootballApiGoals;
+  regularTime?: FootballApiGoals;
+  extraTime?: FootballApiGoals;
+  penalties?: FootballApiGoals;
 };
 export type FootballApiCompetition = {
   id: number;
