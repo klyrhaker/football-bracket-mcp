@@ -1,42 +1,33 @@
-import { useToolInfo } from '../helpers.js';
+import { useToolInfo, useCallTool } from '../helpers.js';
+
+import { TournamentBracket } from './components/TournamentBracket.js';
+import { SeasonSelector } from './components/SeasonSelector.js';
 
 import '@/index.css';
+import './bracket.css';
 
 export default function BracketView() {
   const { output } = useToolInfo<'get-bracket'>();
 
-  const bracket = output?.bracket;
+  const { callTool, data, isPending } = useCallTool('get-bracket');
+
+  const bracket = data?.structuredContent?.bracket ?? output?.bracket;
 
   if (!bracket) {
-    return <p>Loading tournament bracket...</p>;
+    return <p className="bracket-loading">Loading tournament bracket...</p>;
   }
 
   return (
-    <main>
-      <h1>{bracket.competition.name}</h1>
+    <main className="bracket-view">
+      <SeasonSelector
+        season={bracket.season}
+        disabled={isPending}
+        onSeasonChange={(season) => callTool({ season })}
+      />
 
-      <p>Season: {bracket.season}</p>
+      {isPending && <p className="bracket-loading">Loading season...</p>}
 
-      <p>Winner: {bracket.winner?.name ?? 'Not determined'}</p>
-
-      {bracket.rounds.map((round) => (
-        <section key={round.stage}>
-          <h2>{round.stage}</h2>
-
-          {round.ties.map((tie) => (
-            <div key={tie.id}>
-              <span>{tie.teamA?.name ?? 'TBD'}</span>
-
-              <span>
-                {' '}
-                {tie.aggregateScore.teamA ?? '-'} :{tie.aggregateScore.teamB ?? '-'}{' '}
-              </span>
-
-              <span>{tie.teamB?.name ?? 'TBD'}</span>
-            </div>
-          ))}
-        </section>
-      ))}
+      <TournamentBracket bracket={bracket} />
     </main>
   );
 }
