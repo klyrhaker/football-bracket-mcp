@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-
-import type { BracketConnection } from '../../types/bracket.types.js';
+import type { BracketConnection } from '../../../types/bracket.types.js';
+import styles from './BracketConnections.module.css';
 
 type BracketConnectionsProps = {
   connections: BracketConnection[];
@@ -52,11 +52,9 @@ export function BracketConnections({ connections, containerRef }: BracketConnect
         const toRect = toCard.getBoundingClientRect();
 
         const startX = fromRect.right - containerRect.left;
-
         const startY = fromRect.top - containerRect.top + fromRect.height / 2;
 
         const endX = toRect.left - containerRect.left;
-
         const endY = toRect.top - containerRect.top + toRect.height / 2;
 
         const middleX = (startX + endX) / 2;
@@ -86,7 +84,7 @@ export function BracketConnections({ connections, containerRef }: BracketConnect
   }, [connections, containerRef]);
 
   return (
-    <svg className="bracket-connections" aria-hidden="true">
+    <svg className={styles.connections} aria-hidden="true">
       {paths.map((path) => (
         <path
           key={path.id}

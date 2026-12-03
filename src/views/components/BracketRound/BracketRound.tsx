@@ -1,6 +1,9 @@
-import type { BracketRound as BracketRoundType, BracketStage } from '../../types/bracket.types.js';
-
-import { TieCard } from './TieCard.js';
+import type {
+  BracketRound as BracketRoundType,
+  BracketStage,
+} from '../../../types/bracket.types.js';
+import { TieCard } from '../TieCard/TieCard.js';
+import styles from './BracketRound.module.css';
 
 type BracketRoundProps = {
   round: BracketRoundType;
@@ -17,10 +20,10 @@ const STAGE_LABELS: Record<BracketStage, string> = {
 
 export function BracketRound({ round }: BracketRoundProps) {
   return (
-    <section className="bracket-round">
-      <h2 className="bracket-round-title">{STAGE_LABELS[round.stage]}</h2>
+    <section className={styles.round}>
+      <h2 className={styles.title}>{STAGE_LABELS[round.stage]}</h2>
 
-      <div className="bracket-round-ties">
+      <div className={styles.ties}>
         {round.ties.map((tie) => (
           <TieCard key={tie.id} tie={tie} />
         ))}

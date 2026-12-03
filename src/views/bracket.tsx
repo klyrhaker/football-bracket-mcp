@@ -1,10 +1,9 @@
 import { useToolInfo, useCallTool } from '../helpers.js';
-
-import { TournamentBracket } from './components/TournamentBracket.js';
-import { SeasonSelector } from './components/SeasonSelector.js';
+import { TournamentBracket } from './components/TournamentBracket/TournamentBracket.js';
+import { SeasonSelector } from './components/SeasonSelector/SeasonSelector.js';
 
 import '@/index.css';
-import './bracket.css';
+import styles from './bracket.module.css';
 
 export default function BracketView() {
   const { output } = useToolInfo<'get-bracket'>();
@@ -14,18 +13,18 @@ export default function BracketView() {
   const bracket = data?.structuredContent?.bracket ?? output?.bracket;
 
   if (!bracket) {
-    return <p className="bracket-loading">Loading tournament bracket...</p>;
+    return <p className={styles.loading}>Loading tournament bracket...</p>;
   }
 
   return (
-    <main className="bracket-view">
+    <main className={styles.view}>
       <SeasonSelector
         season={bracket.season}
         disabled={isPending}
         onSeasonChange={(season) => callTool({ season })}
       />
 
-      {isPending && <p className="bracket-loading">Loading season...</p>}
+      {isPending && <p className={styles.loading}>Loading season...</p>}
 
       <TournamentBracket bracket={bracket} />
     </main>

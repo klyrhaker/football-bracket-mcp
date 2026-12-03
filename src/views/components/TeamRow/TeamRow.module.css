@@ -1,0 +1,49 @@
+.teamRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.winner {
+  background: rgba(34, 197, 94, 0.1);
+  font-weight: 600;
+}
+
+.crest,
+.placeholder {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.crest {
+  object-fit: contain;
+}
+
+.placeholder {
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.score {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicator {
+  width: 12px;
+  flex-shrink: 0;
+  color: #16a34a;
+}
