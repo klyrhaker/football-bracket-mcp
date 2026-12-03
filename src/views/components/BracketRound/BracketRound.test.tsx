@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 
 import { BracketRound } from './BracketRound.js';
-import { mockQuarterFinal } from '../../mocks/fixtures/bracket.js';
+import { mockQuarterFinal } from '../../../mocks/fixtures/bracket.js';
 
 describe('BracketRound', () => {
   test('should render stage title', () => {

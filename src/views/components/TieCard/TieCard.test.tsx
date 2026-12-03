@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { TieCard } from './TieCard.js';
-import type { Tie } from '../../types/bracket.types.js';
-
+import type { Tie } from '../../../types/bracket.types.js';
+import styles from '../TeamRow/TeamRow.module.css';
 const mockTie: Tie = {
   id: '57-86',
 
@@ -41,7 +41,7 @@ describe('TieCard', () => {
   test('should display winner indicator for the correct team', () => {
     render(<TieCard tie={mockTie} />);
 
-    const winnerRow = screen.getByLabelText('Winner').closest('.team-row');
+    const winnerRow = screen.getByLabelText('Winner').closest(`.${styles.teamRow}`);
 
     expect(winnerRow).not.toBeNull();
 

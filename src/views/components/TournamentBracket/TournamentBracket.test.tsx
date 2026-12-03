@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 
 import { TournamentBracket } from './TournamentBracket.js';
-import { mockBracket } from '../../mocks/fixtures/bracket.js';
+import { mockBracket } from '../../../mocks/fixtures/bracket.js';
 
 describe('TournamentBracket', () => {
   test('should render competition name and season', () => {

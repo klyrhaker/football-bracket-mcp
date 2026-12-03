@@ -1,0 +1,26 @@
+.selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.selector select {
+  padding: 8px 12px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.selector select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.selector select:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+}

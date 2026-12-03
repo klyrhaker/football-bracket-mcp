@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { TeamRow } from './TeamRow.js';
-import type { Team } from '../../types/bracket.types.js';
+import type { Team } from '../../../types/bracket.types.js';
 
 const mockTeam: Team = {
   id: 57,
