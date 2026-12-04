@@ -4,26 +4,35 @@ import styles from './TieCard.module.css';
 
 type TieCardProps = {
   tie: Tie;
+  isSelected: boolean;
+  onSelect: (tieId: string) => void;
 };
 
-export function TieCard({ tie }: TieCardProps) {
+export function TieCard({ tie, isSelected, onSelect }: TieCardProps) {
   const { teamA, teamB, aggregateScore, winnerId } = tie;
 
   return (
-    <article className={styles.tieCard} data-tie-id={tie.id}>
+    <button
+      type="button"
+      className={`${styles.tieCard} ${isSelected ? styles.selected : ''}`}
+      data-tie-id={tie.id}
+      aria-label={`${teamA?.name ?? 'TBD'} vs ${teamB?.name ?? 'TBD'}`}
+      aria-expanded={isSelected}
+      onClick={() => onSelect(tie.id)}
+    >
       <TeamRow
         team={teamA}
         score={aggregateScore.teamA}
         isWinner={winnerId !== null && teamA?.id === winnerId}
       />
 
-      <div className={styles.divider} />
+      <span className={styles.divider} />
 
       <TeamRow
         team={teamB}
         score={aggregateScore.teamB}
         isWinner={winnerId !== null && teamB?.id === winnerId}
       />
-    </article>
+    </button>
   );
 }
