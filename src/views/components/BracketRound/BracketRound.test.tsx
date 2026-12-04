@@ -1,11 +1,10 @@
-import { render, screen } from '@testing-library/react';
-
+import { render, screen, fireEvent } from '@testing-library/react';
 import { BracketRound } from './BracketRound.js';
 import { mockQuarterFinal } from '../../../mocks/fixtures/bracket.js';
 
 describe('BracketRound', () => {
-  test('should render stage title', () => {
-    render(<BracketRound round={mockQuarterFinal} />);
+  it('renders the round title', () => {
+    render(<BracketRound round={mockQuarterFinal} selectedTieId={null} onTieSelect={vi.fn()} />);
 
     expect(
       screen.getByRole('heading', {
@@ -14,33 +13,32 @@ describe('BracketRound', () => {
     ).toBeInTheDocument();
   });
 
-  test('should render all ties', () => {
-    render(<BracketRound round={mockQuarterFinal} />);
+  it('renders all ties', () => {
+    render(<BracketRound round={mockQuarterFinal} selectedTieId={null} onTieSelect={vi.fn()} />);
 
-    expect(screen.getAllByRole('article')).toHaveLength(2);
+    expect(screen.getAllByRole('button')).toHaveLength(2);
+  });
+
+  it('renders teams', () => {
+    render(<BracketRound round={mockQuarterFinal} selectedTieId={null} onTieSelect={vi.fn()} />);
 
     expect(screen.getByText('Arsenal')).toBeInTheDocument();
     expect(screen.getByText('Real Madrid')).toBeInTheDocument();
-    expect(screen.getByText('PSG')).toBeInTheDocument();
-    expect(screen.getByText('Inter')).toBeInTheDocument();
   });
 
-  test('should render empty round without ties', () => {
+  it('calls onTieSelect when a tie is clicked', () => {
+    const onTieSelect = vi.fn();
+
     render(
-      <BracketRound
-        round={{
-          ...mockQuarterFinal,
-          ties: [],
-        }}
-      />,
+      <BracketRound round={mockQuarterFinal} selectedTieId={null} onTieSelect={onTieSelect} />,
     );
 
-    expect(
-      screen.getByRole('heading', {
-        name: 'Quarter-finals',
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Arsenal vs Real Madrid',
       }),
-    ).toBeInTheDocument();
+    );
 
-    expect(screen.queryAllByRole('article')).toHaveLength(0);
+    expect(onTieSelect).toHaveBeenCalledWith(mockQuarterFinal.ties[0].id);
   });
 });

@@ -9,7 +9,7 @@ type TeamRowProps = {
 
 export function TeamRow({ team, score, isWinner }: TeamRowProps) {
   return (
-    <div className={`${styles.teamRow} ${isWinner ? styles.winner : ''}`}>
+    <span className={`${styles.teamRow} ${isWinner ? styles.winner : ''}`}>
       {team?.crest ? (
         <img className={styles.crest} src={team.crest} alt="" loading="lazy" />
       ) : (
@@ -21,6 +21,6 @@ export function TeamRow({ team, score, isWinner }: TeamRowProps) {
       <span className={styles.score}>{score ?? '–'}</span>
 
       <span className={styles.indicator}>{isWinner && <span aria-label="Winner">✓</span>}</span>
-    </div>
+    </span>
   );
 }

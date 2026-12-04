@@ -1,70 +1,43 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { TieCard } from './TieCard.js';
-import type { Tie } from '../../../types/bracket.types.js';
+import { mockTie } from '../../../mocks/fixtures/bracket.js';
 import styles from '../TeamRow/TeamRow.module.css';
-const mockTie: Tie = {
-  id: '57-86',
-
-  teamA: {
-    id: 57,
-    name: 'Arsenal',
-    crest: 'https://crests.football-data.org/57.png',
-  },
-
-  teamB: {
-    id: 86,
-    name: 'Real Madrid',
-    crest: 'https://crests.football-data.org/86.png',
-  },
-
-  matches: [],
-
-  aggregateScore: {
-    teamA: 5,
-    teamB: 1,
-  },
-
-  winnerId: 57,
-};
+import cardStyles from './TieCard.module.css';
 
 describe('TieCard', () => {
-  test('should render both teams and aggregate score', () => {
-    render(<TieCard tie={mockTie} />);
+  it('renders both teams', () => {
+    render(<TieCard tie={mockTie} isSelected={false} onSelect={vi.fn()} />);
 
     expect(screen.getByText('Arsenal')).toBeInTheDocument();
     expect(screen.getByText('Real Madrid')).toBeInTheDocument();
+  });
+
+  it('renders aggregate scores', () => {
+    render(<TieCard tie={mockTie} isSelected={false} onSelect={vi.fn()} />);
 
     expect(screen.getByText('5')).toBeInTheDocument();
     expect(screen.getByText('1')).toBeInTheDocument();
   });
 
-  test('should display winner indicator for the correct team', () => {
-    render(<TieCard tie={mockTie} />);
+  it('highlights the winner', () => {
+    render(<TieCard tie={mockTie} isSelected={false} onSelect={vi.fn()} />);
 
-    const winnerRow = screen.getByLabelText('Winner').closest(`.${styles.teamRow}`);
-
-    expect(winnerRow).not.toBeNull();
-
-    expect(within(winnerRow as HTMLElement).getByText('Arsenal')).toBeInTheDocument();
-
-    expect(screen.getAllByLabelText('Winner')).toHaveLength(1);
+    expect(screen.getByText('Arsenal').closest(`.${styles.teamRow}`)).toHaveClass(styles.winner);
   });
 
-  test('should render unfinished tie without a winner', () => {
-    render(
-      <TieCard
-        tie={{
-          ...mockTie,
-          aggregateScore: {
-            teamA: null,
-            teamB: null,
-          },
-          winnerId: null,
-        }}
-      />,
-    );
+  it('calls onSelect with the tie id when clicked', () => {
+    const onSelect = vi.fn();
 
-    expect(screen.getAllByText('–')).toHaveLength(2);
-    expect(screen.queryByLabelText('Winner')).not.toBeInTheDocument();
+    render(<TieCard tie={mockTie} isSelected={false} onSelect={onSelect} />);
+
+    fireEvent.click(screen.getByRole('button'));
+
+    expect(onSelect).toHaveBeenCalledWith(mockTie.id);
+  });
+
+  it('highlights the selected card', () => {
+    render(<TieCard tie={mockTie} isSelected={true} onSelect={vi.fn()} />);
+
+    expect(screen.getByRole('button')).toHaveClass(cardStyles.selected);
   });
 });

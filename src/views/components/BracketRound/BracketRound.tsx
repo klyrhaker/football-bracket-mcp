@@ -7,6 +7,8 @@ import styles from './BracketRound.module.css';
 
 type BracketRoundProps = {
   round: BracketRoundType;
+  selectedTieId: string | null;
+  onTieSelect: (tieId: string) => void;
 };
 
 const STAGE_LABELS: Record<BracketStage, string> = {
@@ -18,14 +20,19 @@ const STAGE_LABELS: Record<BracketStage, string> = {
   FINAL: 'Final',
 };
 
-export function BracketRound({ round }: BracketRoundProps) {
+export function BracketRound({ round, selectedTieId, onTieSelect }: BracketRoundProps) {
   return (
     <section className={styles.round}>
       <h2 className={styles.title}>{STAGE_LABELS[round.stage]}</h2>
 
       <div className={styles.ties}>
         {round.ties.map((tie) => (
-          <TieCard key={tie.id} tie={tie} />
+          <TieCard
+            key={tie.id}
+            tie={tie}
+            isSelected={selectedTieId === tie.id}
+            onSelect={onTieSelect}
+          />
         ))}
       </div>
     </section>

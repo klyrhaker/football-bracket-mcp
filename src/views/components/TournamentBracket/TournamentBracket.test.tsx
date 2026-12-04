@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-
+import { userEvent } from '@testing-library/user-event';
 import { TournamentBracket } from './TournamentBracket.js';
 import { mockBracket } from '../../../mocks/fixtures/bracket.js';
 
@@ -42,7 +42,7 @@ describe('TournamentBracket', () => {
 
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(2);
 
-    expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(screen.getAllByRole('button')).toHaveLength(3);
   });
 
   test('should not render champion when winner is missing', () => {
@@ -72,5 +72,77 @@ describe('TournamentBracket', () => {
     expect(screen.getByText('Knockout matches are not available yet.')).toBeInTheDocument();
 
     expect(screen.queryAllByRole('article')).toHaveLength(0);
+  });
+  test('should open match details when a tie is clicked', async () => {
+    const user = userEvent.setup();
+
+    render(<TournamentBracket bracket={mockBracket} />);
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Arsenal vs Real Madrid',
+      }),
+    );
+
+    expect(screen.getByRole('heading', { name: 'Match details' })).toBeInTheDocument();
+
+    expect(screen.getByText('Winner: Arsenal')).toBeInTheDocument();
+  });
+
+  test('should close match details when the same tie is clicked again', async () => {
+    const user = userEvent.setup();
+
+    render(<TournamentBracket bracket={mockBracket} />);
+
+    const card = screen.getByRole('button', {
+      name: 'Arsenal vs Real Madrid',
+    });
+
+    await user.click(card);
+    await user.click(card);
+
+    expect(screen.queryByRole('heading', { name: 'Match details' })).not.toBeInTheDocument();
+  });
+
+  test('should close match details when the close button is clicked', async () => {
+    const user = userEvent.setup();
+
+    render(<TournamentBracket bracket={mockBracket} />);
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Arsenal vs Real Madrid',
+      }),
+    );
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Close match details',
+      }),
+    );
+
+    expect(screen.queryByRole('heading', { name: 'Match details' })).not.toBeInTheDocument();
+  });
+
+  test('should update match details when another tie is selected', async () => {
+    const user = userEvent.setup();
+
+    render(<TournamentBracket bracket={mockBracket} />);
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Arsenal vs Real Madrid',
+      }),
+    );
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'PSG vs Inter',
+      }),
+    );
+
+    expect(screen.getByText('Winner: PSG')).toBeInTheDocument();
+
+    expect(screen.queryByText('Winner: Arsenal')).not.toBeInTheDocument();
   });
 });

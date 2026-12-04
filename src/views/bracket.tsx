@@ -26,7 +26,7 @@ export default function BracketView() {
 
       {isPending && <p className={styles.loading}>Loading season...</p>}
 
-      <TournamentBracket bracket={bracket} />
+      <TournamentBracket key={bracket.season} bracket={bracket} />
     </main>
   );
 }
