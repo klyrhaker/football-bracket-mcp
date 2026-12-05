@@ -1,0 +1,35 @@
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.06);
+  text-align: center;
+}
+
+.error p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.retryButton {
+  padding: 8px 16px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.retryButton:hover {
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.retryButton:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
