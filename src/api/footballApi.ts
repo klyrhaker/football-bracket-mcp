@@ -14,7 +14,7 @@ export async function getMatches(
   }
 
   const url = `${BASE_URL}/competitions/${competition}/matches?season=${season}`;
-
+  
   const response = await fetch(url, {
     headers: {
       'X-Auth-Token': apiKey,
